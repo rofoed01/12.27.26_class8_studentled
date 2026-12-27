@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "terrarformsat"
+    bucket       = "baldhead-bucket-20250308214232723800000001"
     key          = "actions/state"
     region       = "us-east-1"
     use_lockfile = true
@@ -24,9 +24,9 @@ provider "aws" {
 
 # Create a VPC
 resource "aws_vpc" "example" {
-  cidr_block = "10.0.0.0/16"
+  cidr_block = "10.27.0.0/16"
 
   tags = {
-    "Name" = "tf-actions-vpc"
+    "Name" = "student-led-tf-actions-vpc"
   }
 }
