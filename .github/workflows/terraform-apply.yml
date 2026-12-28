@@ -4,9 +4,10 @@ on:
   push:
     branches:
       - main
-    # paths:
-    #   - 'tf_demo/class5/*.tf'
-    #   - '.github/workflows/terraform-apply.yml'
+    paths:
+      - 'tf_demo/class5/*.tf'
+      - '.github/workflows/terraform-apply.yml'
+      - 'big_booty_latina.tf'
 
   workflow_dispatch:
 
