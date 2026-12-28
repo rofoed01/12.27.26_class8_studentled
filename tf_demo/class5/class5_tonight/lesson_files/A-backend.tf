@@ -7,6 +7,6 @@ terraform {
     key          = "class5/terraform.tfstate"
     region       = "eu-west-1"
     encrypt      = true
-    use_lockfile = true  # Terraform CLI >= 1.10; enables S3-native state locking.
+    use_lockfile = true # Terraform CLI >= 1.10; enables S3-native state locking.
   }
 }

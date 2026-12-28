@@ -38,7 +38,7 @@ locals {
 
 resource "aws_s3_bucket" "terraform_state" {
   bucket        = local.bucket_name
-  force_destroy = false  # Never empty the state bucket automatically.
+  force_destroy = false # Never empty the state bucket automatically.
   tags = {
     Name      = "Class5 Terraform remote state"
     Purpose   = "Terraform state - preserve"
@@ -74,8 +74,8 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "terraform_state" 
 # Terraform state actually goes into the object KEY class5/terraform.tfstate.
 # Do NOT write or upload terraform.tfstate manually to this folder.
 resource "aws_s3_object" "folder_marker" {
-  bucket  = aws_s3_bucket.terraform_state.id
-  key     = local.folder
-  content = ""
+  bucket     = aws_s3_bucket.terraform_state.id
+  key        = local.folder
+  content    = ""
   depends_on = [aws_s3_bucket_versioning.terraform_state]
 }

@@ -6,10 +6,10 @@ resource "null_resource" "get_credentials" {
   provisioner "local-exec" {
     command = "gcloud container clusters get-credentials primary --zone us-central1-a --project seir-1-490120"
   }
-  
 
 
-  
+
+
   depends_on = [
     google_container_cluster.primary
   ]

@@ -45,9 +45,9 @@ resource "google_compute_subnetwork" "private" {
 
 
 resource "google_compute_subnetwork" "maria" {
-  name                     = "maria-subnet"
-  ip_cidr_range            = "10.1.0.0/18"
-  region                   = "us-central1"
+  name          = "maria-subnet"
+  ip_cidr_range = "10.1.0.0/18"
+  region        = "us-central1"
   #this refers to a REAL VPC
   #google_compute_network = VPC
   network                  = google_compute_network.sidechica.id
