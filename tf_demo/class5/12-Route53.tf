@@ -1,6 +1,6 @@
 
 data "aws_route53_zone" "main" {
-  name         = "balerica-aisecops.com"  # The domain name you want to look up
+  name         = "balerica-aisecops.com" # The domain name you want to look up
   private_zone = false
 }
 
