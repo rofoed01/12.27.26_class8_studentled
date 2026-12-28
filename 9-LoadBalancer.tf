@@ -30,27 +30,27 @@ resource "aws_lb_listener" "http" {
   }
 }
 
-data "aws_acm_certificate" "cert" {
-  domain      = "balerica-aisecops.com"
-  statuses    = ["ISSUED"]
-  most_recent = true
-}
+# data "aws_acm_certificate" "cert" {
+#   domain      = "balerica-aisecops.com"
+#   statuses    = ["ISSUED"]
+#   most_recent = true
+# }
 
 
-resource "aws_lb_listener" "https" {
-  load_balancer_arn = aws_lb.app1_alb.arn
-  port              = 443
-  protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-2016-08" # or whichever policy suits your requirements
-  certificate_arn   = data.aws_acm_certificate.cert.arn
+# resource "aws_lb_listener" "https" {
+#   load_balancer_arn = aws_lb.app1_alb.arn
+#   port              = 443
+#   protocol          = "HTTPS"
+#   ssl_policy        = "ELBSecurityPolicy-2016-08" # or whichever policy suits your requirements
+#   certificate_arn   = data.aws_acm_certificate.cert.arn
 
 
 
-  default_action {
-    type             = "forward"
-    target_group_arn = aws_lb_target_group.app1_tg.arn
-  }
-}
+#   default_action {
+#     type             = "forward"
+#     target_group_arn = aws_lb_target_group.app1_tg.arn
+#   }
+# }
 
 output "lb_dns_name" {
   value       = aws_lb.app1_alb.dns_name
