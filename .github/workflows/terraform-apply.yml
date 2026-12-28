@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    # paths:
+    #   - 'tf_demo/class5/*.tf'
+    #   - '.github/workflows/terraform-apply.yml'
+
   workflow_dispatch:
 
 permissions:
