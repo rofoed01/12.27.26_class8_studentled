@@ -40,6 +40,8 @@ jobs:
 
       - name: Terraform Init
         run: terraform init -input=false
+        working-directory: ./tf_demo/class5
 
       - name: Terraform Destroy
         run: terraform destroy -input=false -no-color -auto-approve
+        working-directory: ./tf_demo/class5

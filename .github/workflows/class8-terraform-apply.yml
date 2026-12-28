@@ -7,13 +7,17 @@ on:
     paths:
       - 'tf_demo/class5/**'
       - '!tf_demo/class5/class5_tonight/**'
-      - '.github/workflows/terraform-apply.yml'
-      - 'big_booty_latina.tf'
+      - '.github/workflows/class8-terraform-apply.yml'
+      # - 'big_booty_latina.tf'
 
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: ./tf_demo/class5
 
 jobs:
   plan:
@@ -53,8 +57,8 @@ jobs:
         with:
           name: terraform-plan
           path: |
-            tfplan
-            .terraform.lock.hcl
+            tf_demo/class5/tfplan
+            tf_demo/class5/.terraform.lock.hcl
           retention-days: 1
 
   apply:
@@ -82,10 +86,12 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: terraform-plan
-          path: .
+          path: tf_demo/class5
 
       - name: Terraform Init
         run: terraform init -input=false
+        # working-directory: ./tf_demo/class5
 
       - name: Terraform Apply
         run: terraform apply -input=false -no-color tfplan
+        # working-directory: ./tf_demo/class5
